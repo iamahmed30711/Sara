@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>2027 ❤️</title>
+<meta name="claude:search" content="A password-protected Arabic New Year 2027 greeting page with a letter, a tree of tappable hearts, a time counter and message cards, in purple, gold and cream.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d4af37;--cream:#f4e6cc;--red:#a3142f;--ink:#3d2438}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Amiri,serif;color:var(--cream);text-align:center;min-height:100vh;background:linear-gradient(#5c2a72,#4a1d55 55%,#2a0717);overflow-x:hidden}
+main{max-width:430px;margin:auto;padding:0 18px 60px}
+[hidden]{display:none!important}
+.snow{position:fixed;top:-10px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.6;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+.balls{display:flex;justify-content:space-around;height:110px}
+.balls i{width:2px;background:var(--gold);position:relative;transform-origin:top;animation:swing 3s ease-in-out infinite alternate}
+.balls i::after{content:"";position:absolute;bottom:-20px;left:-10px;width:22px;height:22px;border-radius:50%;background:var(--c)}
+@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.stamp{background:var(--cream);color:var(--ink);padding:28px 22px;margin:30px 0;border:8px dotted #fff8;outline:1px dashed var(--gold);outline-offset:-14px;box-shadow:0 12px 30px #0006}
+.en{font-family:'Playfair Display',serif;font-style:italic;color:var(--red);direction:ltr;font-size:2rem}
+.year{color:var(--gold);font-size:3.4rem}
+.big{font-size:5rem;color:var(--red);line-height:1.2;animation:beat 1.4s infinite}
+@keyframes beat{15%{transform:scale(1.12)}}
+h2{color:var(--gold);font-size:1.9rem;margin:50px 0 8px}
+p{font-size:1.2rem;line-height:2;margin-bottom:12px}
+input,button{font:inherit;font-size:1.15rem;border-radius:30px;padding:8px 22px}
+input{width:100%;text-align:center;border:1px solid var(--gold);background:#fff;margin:14px 0 10px}
+button{border:1px solid var(--gold);background:var(--red);color:#fff;cursor:pointer}
+.tree{position:relative;height:340px;margin-top:10px}
+.tree .g{position:absolute;inset:36px 30px 50px;background:#1f7a45;clip-path:polygon(50% 0,70% 30%,60% 30%,83% 62%,70% 62%,100% 100%,0 100%,30% 62%,17% 62%,40% 30%,30% 30%)}
+.tree .s{position:absolute;top:0;left:0;right:0;font-size:2.4rem;color:var(--gold)}
+.tree .t{position:absolute;bottom:0;left:calc(50% - 22px);width:44px;height:50px;background:#7a4a24}
+.orn{position:absolute;width:42px;height:42px;padding:0;background:var(--cream);color:var(--red);transform:translateX(-50%);font-size:1.4rem}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.count div{border:1px solid var(--gold);border-radius:12px;padding:10px 0;background:#0003}
+.count b{display:block;font-size:2rem;color:var(--gold)}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.tags button{background:var(--cream);color:var(--ink);border-radius:6px;clip-path:polygon(15% 0,85% 0,100% 25%,100% 100%,0 100%,0 25%);padding:30px 8px 22px}
+.tags button:nth-child(odd){transform:rotate(-3deg)}
+.tags button:nth-child(even){transform:rotate(3deg)}
+#pop{position:fixed;inset:0;background:#1a0412ee;display:flex;align-items:center;justify-content:center;padding:22px;z-index:5;overflow:auto}
+#pop .stamp{max-width:390px;width:100%;margin:auto}
+#music{position:fixed;bottom:14px;left:14px;z-index:6}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.snow{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="lock">
+  <div class="balls"><i style="--c:#c0203c"></i><i style="--c:#e8c34a;height:70%"></i><i style="--c:#d6456a"></i><i style="--c:#d4af37;height:80%"></i><i style="--c:#3a9d8f"></i></div>
+  <div class="stamp">
+    <div class="year">2027</div>
+    <div class="big">♥</div>
+    <div class="en">happy new year</div>
+    <p>في حاجة مستنياكي جوه</p>
+    <div id="f">
+      <input id="pw" inputmode="numeric" placeholder="كلمة السر" aria-label="كلمة السر" autocomplete="off">
+      <button type="button" id="go">افتحي</button>
+      <p id="err" role="alert"></p>
+    </div>
+  </div>
+</section>
+
+<div id="site" hidden>
+  <article class="stamp">
+    <div class="en">my fav person</div>
+    <p>كل سنة وانتي طيبة يا سارة ❤️</p>
+    <p>عاوز أبدأ السنة الجديدة وأنا بقولك إنك من أجمل الحاجات اللي حصلتلي وإن وجودك في حياتي فرق معايا بجد</p>
+    <p>يمكن مش عارف أوصفلك قد إيه أنا بحبك بس كل اللي أعرفه إني من وقت ما عرفتك وأنا حسيت إن في حاجة مختلفة فيكي شدتني ليكي ومن وقتها وانتي بقيتي في قلبي ومكانتك عندي بتكبر يوم بعد يوم</p>
+    <p>انتي أول واحدة أحبها بجد وأحس معاها بالمشاعر دي وأول واحدة تخليني أفكر في تفاصيل صغيرة لمجرد إنها تخصها</p>
+    <p>أنا مش عارف السنة الجديدة مخبيالنا إيه بس كل اللي أتمناه إنها تكون سنة حلوة عليكي ونفضل فيها مع بعض ونعيش فيها لحظات كتير حلوة وأفضل أشوف ضحكتك وأكون سبب في فرحتك</p>
+  </article>
+
+  <h2>شجرة سارة</h2>
+  <p>دوسي على القلوب</p>
+  <div class="tree" id="tree"><div class="s">★</div><div class="g"></div><div class="t"></div></div>
+
+  <h2>وقتنا سوا</h2>
+  <p>من يوم 14 / 10 / 2026</p>
+  <div class="count">
+    <div><b id="d">0</b>يوم</div><div><b id="h">0</b>ساعة</div><div><b id="m">0</b>دقيقة</div><div><b id="s">0</b>ثانية</div>
+  </div>
+
+  <h2>افتحي دول</h2>
+  <div class="tags" id="tags"></div>
+
+  <article class="stamp">
+    <p>عاوزك تعرفي إن حبي ليكي حقيقي وإنك مش مجرد شخص عدى في حياتي انتي بقيتي جزء غالي منها ونفسي أفضل معاكي وأثبتلك بالأفعال قبل الكلام قد إيه انتي غالية عندي</p>
+    <p>كل سنة وانتي حبيبتي وبنوتي وأجمل حاجة ف دنيتي ومحلية أيامي وحياتي كلها 🙈♥</p>
+    <p>ونفسي السنة الجديدة تكون بداية لحاجات حلوة كتير لينا سوا ونفضل قريبين من بعض وأشوفك دايما مبسوطة وضحكتك منورة وشك وربنا يديمك في حياتي وتكون كل سنة جاية أحلى من اللي قبلها وإحنا مع بعض يا بت 🥹♥</p>
+  </article>
+</div>
+</main>
+
+<div id="pop" hidden><div class="stamp"><div class="big">♥</div><p id="msg"></p><button id="close">اقفلي</button></div></div>
+<audio id="song" src="music.mp3" loop preload="auto"></audio>
+<button id="music" hidden aria-label="تشغيل أو إيقاف المزيكا">♫</button>
+
+<script>
+const $=id=>document.getElementById(id);
+for(let i=0;i<35;i++){const s=document.createElement('span');s.className='snow';s.style.cssText=`left:${Math.random()*100}%;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;document.body.append(s)}
+
+let songOk=false;
+$('song').addEventListener('loadedmetadata',()=>{songOk=true;$('music').hidden=$('site').hidden});
+$('music').onclick=()=>$('song').paused?$('song').play():$('song').pause();
+
+const login=()=>{
+  const v=$('pw').value.trim().replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+  if(v!=='2027'){$('err').textContent='كلمة السر غلط، جربي تاني';return}
+  $('lock').hidden=true;$('site').hidden=false;scrollTo(0,0);
+  if(songOk){$('music').hidden=false;$('song').play().catch(()=>{})}
+};
+$('go').onclick=login;$('pw').onkeydown=e=>{if(e.key==='Enter')login()};
+
+const show=t=>{$('msg').textContent=t;$('pop').hidden=false;$('close').focus()};
+$('close').onclick=()=>$('pop').hidden=true;
+
+const hearts=['وجودك في حياتي فرق معايا بجد','انتي أول واحدة أحبها بجد','مكانتك عندي بتكبر يوم بعد يوم','أفضل أشوف ضحكتك وأكون سبب في فرحتك','انتي غالية عندي','انتي أجمل حاجة ف دنيتي'];
+[[50,70],[42,135],[59,135],[31,225],[50,200],[69,225]].forEach(([x,y],i)=>{
+  const b=document.createElement('button');b.className='orn';b.textContent='♥';b.style.cssText=`left:${x}%;top:${y}px`;b.setAttribute('aria-label','قلب '+(i+1));b.onclick=()=>show(hearts[i]);$('tree').append(b);
+});
+
+[['يا رب كل السنين سوا','ربنا يديمك في حياتي وتكون كل سنة جاية أحلى من اللي قبلها وإحنا مع بعض'],
+ ['مبسوط بوجودك','إنتي من أجمل الحاجات اللي حصلتلي'],
+ ['أمنيتي ليكي','تكون سنة حلوة عليكي وأشوفك دايما مبسوطة وضحكتك منورة وشك'],
+ ['وعد مني','أثبتلك بالأفعال قبل الكلام قد إيه انتي غالية عندي']].forEach(([t,m])=>{
+  const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(m);$('tags').append(b);
+});
+
+const start=new Date(2026,9,14);
+function tick(){let t=Math.max(0,Math.floor((Date.now()-start)/1000));
+  $('d').textContent=Math.floor(t/86400);$('h').textContent=Math.floor(t/3600)%24;$('m').textContent=Math.floor(t/60)%60;$('s').textContent=t%60}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
